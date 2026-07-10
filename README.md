@@ -12,7 +12,7 @@ Conversa is a voice-first simulation environment for practicing high-stakes prof
 
 ## Current state
 
-The first vertical slice is implemented: one technical-decision scenario, three interviewer behavior presets, server-authorized Realtime sessions, browser microphone and audio, interruption-aware turn taking, transcript capture, post-session evaluation, and retry. The meeting-entry and room experience are being aligned with the complete product specification. A real voice check requires an OpenAI API key, microphone permission, and a supported browser.
+The first vertical slice is implemented: scenario briefing, a microphone and optional self-view check, an original remote meeting room, one technical-decision scenario, three interviewer behavior presets, server-authorized Realtime sessions, interruption-aware turn taking, captions and transcript capture, post-session evidence review, and focused retry. A real voice check requires an OpenAI API key, microphone permission, and a supported browser.
 
 ## Requirements
 
@@ -45,6 +45,8 @@ Set these in `apps/api/.env`:
 
 - `OPENAI_API_KEY` — required for live voice and evaluation; server-only
 - `OPENAI_REALTIME_MODEL` — optional; defaults to `gpt-realtime-2.1`
+- `OPENAI_TRANSCRIPTION_MODEL` — optional; defaults to `gpt-4o-mini-transcribe`
+- `OPENAI_REALTIME_VOICE` — optional; defaults to `marin`
 - `OPENAI_EVALUATION_MODEL` — optional; defaults to `gpt-5.6`
 - `WEB_ORIGIN` — optional; defaults to `http://localhost:3000`
 - `PORT` — optional; defaults to `4000`

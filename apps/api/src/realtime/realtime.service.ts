@@ -30,6 +30,9 @@ export class RealtimeService {
       input.personaId,
     );
     const model = process.env.OPENAI_REALTIME_MODEL ?? "gpt-realtime-2.1";
+    const transcriptionModel =
+      process.env.OPENAI_TRANSCRIPTION_MODEL ?? "gpt-4o-mini-transcribe";
+    const voice = process.env.OPENAI_REALTIME_VOICE ?? "marin";
     const response = await fetch("https://api.openai.com/v1/realtime/client_secrets", {
       method: "POST",
       headers: {
@@ -40,11 +43,12 @@ export class RealtimeService {
         session: {
           type: "realtime",
           model,
+          output_modalities: ["audio"],
           instructions: buildRealtimeInstructions(scenario, persona),
           max_output_tokens: 700,
           audio: {
             input: {
-              transcription: { model: "gpt-4o-mini-transcribe" },
+              transcription: { model: transcriptionModel },
               turn_detection: {
                 type: "semantic_vad",
                 eagerness: persona.patience === "low" ? "high" : "auto",
@@ -52,7 +56,7 @@ export class RealtimeService {
                 interrupt_response: true,
               },
             },
-            output: { voice: "marin" },
+            output: { voice },
           },
         },
       }),

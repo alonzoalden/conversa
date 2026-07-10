@@ -71,3 +71,15 @@ Reason: This follows the current documented browser flow, protects the permanent
 The completed transcript is evaluated with a separate server-side Responses API request and a strict schema.
 
 Reason: Roleplay remains separate from coaching, and the client receives normalized, validated feedback.
+
+## Decision 013: Self-View Is Optional And Off By Default
+
+The device check offers a local camera preview, but joining never requires video and the camera is stopped when leaving the room.
+
+Reason: Self-view can recreate remote-meeting awareness without introducing appearance analysis, unnecessary permission pressure, or video persistence.
+
+## Decision 014: Live Captions Are Hidden By Default
+
+The meeting room provides an on-demand captions drawer while keeping the participant interaction visually central. The transcript becomes prominent during review.
+
+Reason: This preserves meeting realism while retaining an accessibility option and transcript transparency.
