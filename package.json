@@ -1,0 +1,19 @@
+{
+  "name": "conversation-simulator",
+  "version": "0.1.0",
+  "private": true,
+  "workspaces": ["apps/*", "packages/*"],
+  "scripts": {
+    "build": "npm run build -w @conversa/contracts && npm run build -w @conversa/api && npm run build -w @conversa/web",
+    "dev": "npm run build -w @conversa/contracts && concurrently -n contracts,api,web -c yellow,cyan,magenta \"npm run dev -w @conversa/contracts\" \"npm run dev -w @conversa/api\" \"npm run dev -w @conversa/web\"",
+    "test": "npm run build -w @conversa/contracts && npm run test --workspaces --if-present",
+    "typecheck": "npm run build -w @conversa/contracts && npm run typecheck --workspaces --if-present"
+  },
+  "devDependencies": {
+    "concurrently": "^10.0.3",
+    "typescript": "^5.9.3"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}
